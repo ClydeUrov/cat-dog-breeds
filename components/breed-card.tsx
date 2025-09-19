@@ -13,9 +13,14 @@ interface BreedCardProps {
 }
 
 export function BreedCard({ breed, type }: BreedCardProps) {
-    const breedId = typeof breed.id === "string" ? breed.id : breed.id.toString()
-    const imageUrl = breed.image?.url || `/placeholder.svg?height=300&width=400&query=${encodeURIComponent(breed.name + " " + type)}`
+    const breedId = typeof breed.id === "string" ? breed.id : breed.id.toString();
 
+    const imageUrl: string =
+    typeof breed.image?.url === "string"
+        ? breed.image.url
+        : `/placeholder.svg?height=300&width=400&query=${encodeURIComponent(
+            breed.name + " " + type
+        )}`;
     return (
         <Link href={`/breed/${type}/${breedId}`} className="block">
             <Card className="group cursor-pointer transition-all duration-300 hover:shadow-lg hover:scale-105 h-full">

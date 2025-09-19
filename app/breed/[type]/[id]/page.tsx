@@ -125,9 +125,12 @@ export default function BreedDetailPage() {
           <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
             <Image
               src={
-                breed.image?.url ||
-                `/placeholder.svg?height=400&width=600&query=${encodeURIComponent(breed.name + " " + type) || "/placeholder.svg"}`
-              }
+                    typeof breed.image?.url === "string"
+                    ? breed.image.url
+                    : `/placeholder.svg?height=400&width=600&query=${encodeURIComponent(
+                        breed.name + " " + type
+                        )}`
+                }
               alt={`${breed.name} ${type}`}
               fill
               className="object-cover"

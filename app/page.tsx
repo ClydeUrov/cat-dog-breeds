@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { SearchBar } from '@/components/search-bar';
 import { CatBreed, DogBreed, getRandomCatBreeds, getRandomDogBreeds } from '@/lib/api';
-import Image from "next/image";
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
 import { BreedCard } from '@/components/breed-card';
