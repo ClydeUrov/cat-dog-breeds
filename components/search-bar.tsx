@@ -89,11 +89,12 @@ export function SearchBar({ onSearchResults, onClearSearch }: SearchBarProps) {
     }
   };
 
-  const allSuggestions = [
-    ...suggestions.dogs.map((breed: any) => ({ ...breed, type: "dog" as const })),
-    ...suggestions.cats.map((breed: any) => ({ ...breed, type: "cat" as const })),
-  ].slice(0, 6); // Limit to 6 suggestions
-  console.log(allSuggestions);
+  type Suggestion = (DogBreed | CatBreed) & { type: "dog" | "cat" };
+
+  const allSuggestions: Suggestion[] = [
+    ...suggestions.dogs.map((breed) => ({ ...breed, type: "dog" as const })),
+    ...suggestions.cats.map((breed) => ({ ...breed, type: "cat" as const })),
+  ].slice(0, 6);
 
   return (
     <div ref={searchRef} className="relative w-full max-w-md mx-auto">
@@ -189,7 +190,7 @@ export function SearchBar({ onSearchResults, onClearSearch }: SearchBarProps) {
           <Card className="absolute top-full left-0 right-0 mt-2 z-50">
             <CardContent className="p-4 text-center">
               <p className="text-sm text-muted-foreground">
-                No breeds found matching "{query}"
+                No breeds found matching &quot;{query}&quot;
               </p>
             </CardContent>
           </Card>

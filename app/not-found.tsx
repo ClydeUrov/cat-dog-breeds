@@ -11,7 +11,7 @@ export default function NotFound() {
           Page Not Found
         </h2>
         <p className="text-muted-foreground mb-8 max-w-md">
-          The page you're looking for doesn't exist. It might have been moved or
+          The page you&apos;re looking for doesn&apos;t exist. It might have been moved or
           deleted.
         </p>
         <Link href="/">

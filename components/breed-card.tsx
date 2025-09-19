@@ -16,8 +16,6 @@ export function BreedCard({ breed, type }: BreedCardProps) {
     const breedId = typeof breed.id === "string" ? breed.id : breed.id.toString()
     const imageUrl = breed.image?.url || `/placeholder.svg?height=300&width=400&query=${encodeURIComponent(breed.name + " " + type)}`
 
-    console.log(imageUrl);
-
     return (
         <Link href={`/breed/${type}/${breedId}`} className="block">
             <Card className="group cursor-pointer transition-all duration-300 hover:shadow-lg hover:scale-105 h-full">
